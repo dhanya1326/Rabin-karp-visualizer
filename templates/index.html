@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0">
+
+    <title>Rabin Karp Visualizer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        RABIN-KARP
+        SEARCH VISUALIZER
+    </h1>
+
+    <p class="subtitle">
+        Rolling Hash Based Pattern Matching System
+    </p>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            placeholder="Paste large text here..."
+            required></textarea>
+
+        <input
+            type="text"
+            name="pattern"
+            placeholder="Enter pattern..."
+            required>
+
+        <button type="submit">
+            SEARCH PATTERN
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result-box">
+
+        <h2>SEARCH REPORT</h2>
+
+        <p>
+            <strong>Match Positions:</strong>
+            {{ result.positions }}
+        </p>
+
+        <p>
+            <strong>Total Occurrences:</strong>
+            {{ result.occurrences }}
+        </p>
+
+        <p>
+            <strong>Hash Checks:</strong>
+            {{ result.hash_checks }}
+        </p>
+
+        <p>
+            <strong>Character Verifications:</strong>
+            {{ result.character_checks }}
+        </p>
+
+        <p>
+            <strong>Execution Time:</strong>
+            {{ result.execution_time }}
+            nanoseconds
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
